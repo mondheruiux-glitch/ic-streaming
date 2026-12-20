@@ -1,0 +1,8 @@
+{
+  "name": "Islam Channel Streaming",
+  "description": "Islam Channel Streaming, a live TV and on-demand streaming app.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

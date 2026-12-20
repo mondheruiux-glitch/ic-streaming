@@ -1,0 +1,151 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Authenticated Islam Channel member profile and preferences.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "description": "Firebase Auth user UID matching the document ID.",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "displayName": {
+          "type": "string",
+          "description": "Member display name.",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "description": "Member email address (PII, owner-only).",
+          "minLength": 3,
+          "maxLength": 254
+        },
+        "rememberMe": {
+          "type": "boolean",
+          "description": "Whether session persistence across browser restarts is enabled."
+        },
+        "provider": {
+          "type": "string",
+          "description": "Authentication provider used for sign-in.",
+          "enum": ["google", "password"]
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when the profile was created."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of the last profile update."
+        }
+      },
+      "required": [
+        "uid",
+        "displayName",
+        "email",
+        "rememberMe",
+        "provider",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "DonationPledge": {
+      "title": "DonationPledge",
+      "description": "Immutable supporter pledge receipt persisted under the authenticated member account.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Pledge document identifier matching the Firestore document ID.",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "uid": {
+          "type": "string",
+          "description": "Owner Firebase Auth user UID.",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "frequency": {
+          "type": "string",
+          "description": "Recurring monthly or single one-time gift cadence.",
+          "enum": ["monthly", "one-time"]
+        },
+        "currency": {
+          "type": "string",
+          "description": "ISO currency code selected by the supporter.",
+          "enum": ["GBP", "USD", "EUR"]
+        },
+        "amount": {
+          "type": "number",
+          "description": "Base pledge amount between 1 and 100000."
+        },
+        "giftAid": {
+          "type": "boolean",
+          "description": "Whether UK Gift Aid (+25%) declaration is enabled for GBP gifts."
+        },
+        "giftAidBonus": {
+          "type": "number",
+          "description": "Calculated 25% UK Gift Aid uplift when eligible, otherwise 0."
+        },
+        "referenceCode": {
+          "type": "string",
+          "description": "Human-readable pledge confirmation code.",
+          "minLength": 4,
+          "maxLength": 32,
+          "pattern": "^[A-Z0-9\\-]+$"
+        },
+        "note": {
+          "type": "string",
+          "description": "Optional supporter dedication or message.",
+          "maxLength": 280
+        },
+        "status": {
+          "type": "string",
+          "description": "Immutable pledge confirmation status.",
+          "enum": ["pledged"]
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when the pledge was recorded."
+        }
+      },
+      "required": [
+        "id",
+        "uid",
+        "frequency",
+        "currency",
+        "amount",
+        "giftAid",
+        "giftAidBonus",
+        "referenceCode",
+        "note",
+        "status",
+        "createdAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": {
+        "$ref": "#/entities/UserProfile"
+      },
+      "description": "Owner-only user profile documents isolated by UID."
+    },
+    "/users/{userId}/pledges/{pledgeId}": {
+      "schema": {
+        "$ref": "#/entities/DonationPledge"
+      },
+      "description": "Owner-only immutable donation pledge receipts scoped under the member account."
+    }
+  }
+}

@@ -1,0 +1,437 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+@import "@fontsource-variable/geist";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --font-heading: "Geist Variable", "Geist", "Inter", system-ui, sans-serif;
+  --font-sans: "Geist Variable", "Geist", "Inter", system-ui, sans-serif;
+  --color-ring: var(--sh-ring);
+  --color-input: var(--sh-input);
+  --color-border: var(--sh-border);
+  --color-destructive: var(--sh-destructive);
+  --color-accent-foreground: var(--sh-accent-foreground);
+  --color-accent: var(--sh-accent);
+  --color-muted-foreground: var(--sh-muted-foreground);
+  --color-muted: var(--sh-muted);
+  --color-secondary-foreground: var(--sh-secondary-foreground);
+  --color-secondary: var(--sh-secondary);
+  --color-primary-foreground: var(--sh-primary-foreground);
+  --color-primary: var(--sh-primary);
+  --color-popover-foreground: var(--sh-popover-foreground);
+  --color-popover: var(--sh-popover);
+  --color-card-foreground: var(--sh-card-foreground);
+  --color-card: var(--sh-card);
+  --color-foreground: var(--sh-foreground);
+  --color-background: var(--sh-background);
+  --radius-sm: calc(var(--sh-radius) * 0.6);
+  --radius-md: calc(var(--sh-radius) * 0.8);
+  --radius-lg: var(--sh-radius);
+  --radius-xl: calc(var(--sh-radius) * 1.4);
+  --radius-2xl: calc(var(--sh-radius) * 1.8);
+  --radius-3xl: calc(var(--sh-radius) * 2.2);
+  --radius-4xl: calc(var(--sh-radius) * 2.6);
+}
+
+:root {
+  --sh-background: #f7f8f9;
+  --sh-foreground: #0b1013;
+  --sh-card: #ffffff;
+  --sh-card-foreground: #0b1013;
+  --sh-popover: #ffffff;
+  --sh-popover-foreground: #0b1013;
+  --sh-primary: #0b1013;
+  --sh-primary-foreground: #ffffff;
+  --sh-secondary: #eef1f4;
+  --sh-secondary-foreground: #0b1013;
+  --sh-muted: #e6eaee;
+  --sh-muted-foreground: #4c5862;
+  --sh-accent: #eef1f4;
+  --sh-accent-foreground: #0b1013;
+  --sh-destructive: #e11d48;
+  --sh-border: rgba(11, 16, 19, 0.12);
+  --sh-input: rgba(11, 16, 19, 0.16);
+  --sh-ring: rgba(11, 16, 19, 0.32);
+  --sh-radius: 0.625rem;
+}
+
+.dark {
+  --sh-background: #131015;
+  --sh-foreground: #ffffff;
+  --sh-card: #1b171f;
+  --sh-card-foreground: #ffffff;
+  --sh-popover: #1b171f;
+  --sh-popover-foreground: #ffffff;
+  --sh-primary: #ffffff;
+  --sh-primary-foreground: #000000;
+  --sh-secondary: #221d27;
+  --sh-secondary-foreground: #ffffff;
+  --sh-muted: #18141b;
+  --sh-muted-foreground: rgba(255, 255, 255, 0.68);
+  --sh-accent: rgba(255, 255, 255, 0.09);
+  --sh-accent-foreground: #ffffff;
+  --sh-destructive: #f22949;
+  --sh-border: rgba(255, 255, 255, 0.16);
+  --sh-input: rgba(255, 255, 255, 0.22);
+  --sh-ring: rgba(255, 255, 255, 0.4);
+}
+
+@keyframes mbcMarqueeUp {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(0, -50%, 0);
+  }
+}
+
+@keyframes mbcMarqueeDown {
+  0% {
+    transform: translate3d(0, -50%, 0);
+  }
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.mbc-track-up {
+  animation: mbcMarqueeUp 34s linear infinite;
+}
+
+.mbc-track-down {
+  animation: mbcMarqueeDown 38s linear infinite;
+}
+
+.mbc-track-down-slow {
+  animation: mbcMarqueeDown 46s linear infinite;
+}
+
+.mbc-track-up:hover,
+.mbc-track-down:hover,
+.mbc-track-down-slow:hover {
+  animation-play-state: paused;
+}
+
+@keyframes weatherCloudDriftSlow {
+  0%, 100% {
+    transform: translate3d(-1.5%, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(2.5%, -0.8%, 0) scale(1.03);
+  }
+}
+
+@keyframes weatherCloudDriftAlt {
+  0%, 100% {
+    transform: translate3d(2%, 0, 0);
+  }
+  50% {
+    transform: translate3d(-2%, 1%, 0);
+  }
+}
+
+@keyframes weatherStarTwinkle {
+  0%, 100% {
+    opacity: 0.18;
+  }
+  50% {
+    opacity: 0.78;
+  }
+}
+
+.weather-cloud-drift-slow {
+  animation: weatherCloudDriftSlow 28s ease-in-out infinite;
+}
+
+.weather-cloud-drift-alt {
+  animation: weatherCloudDriftAlt 36s ease-in-out infinite;
+}
+
+.weather-star-twinkle {
+  animation: weatherStarTwinkle 4.5s ease-in-out infinite;
+}
+
+@keyframes celestialDotsDrift {
+  0% {
+    stroke-dashoffset: 0;
+  }
+  100% {
+    stroke-dashoffset: -20;
+  }
+}
+
+@keyframes celestialBeamFlow {
+  0% {
+    stroke-dashoffset: 18;
+    opacity: 0;
+  }
+  12% {
+    opacity: 0.95;
+  }
+  82% {
+    opacity: 0.95;
+  }
+  100% {
+    stroke-dashoffset: -102;
+    opacity: 0;
+  }
+}
+
+@keyframes celestialOrbHalo {
+  0%, 100% {
+    transform: scale(0.92);
+    opacity: 0.45;
+  }
+  50% {
+    transform: scale(1.18);
+    opacity: 0.85;
+  }
+}
+
+@keyframes celestialOrbRipple {
+  0% {
+    transform: scale(0.75);
+    opacity: 0.55;
+  }
+  100% {
+    transform: scale(2.1);
+    opacity: 0;
+  }
+}
+
+@keyframes celestialArcPulse {
+  0%, 100% {
+    opacity: 0.24;
+  }
+  50% {
+    opacity: 0.62;
+  }
+}
+
+@keyframes celestialNextBeacon {
+  0%, 100% {
+    transform: scale(0.85);
+    opacity: 0.3;
+  }
+  50% {
+    transform: scale(1.65);
+    opacity: 0.88;
+  }
+}
+
+@keyframes celestialGlowPrimary {
+  0%, 100% {
+    opacity: 0.65;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    opacity: 1;
+    transform: translate3d(0, -1.5%, 0) scale(1.06);
+  }
+}
+
+@keyframes celestialGlowSecondary {
+  0%, 100% {
+    opacity: 0.85;
+    transform: translate3d(-1%, 0.5%, 0) scale(1.04);
+  }
+  50% {
+    opacity: 0.3;
+    transform: translate3d(1.5%, -0.5%, 0) scale(0.97);
+  }
+}
+
+@keyframes celestialRayShimmer {
+  0%, 100% {
+    opacity: 0.62;
+    transform: rotate(0deg) scale(1);
+  }
+  50% {
+    opacity: 0.92;
+    transform: rotate(1.2deg) scale(1.03);
+  }
+}
+
+.celestial-dots-drift {
+  animation: celestialDotsDrift 3.6s linear infinite;
+}
+
+.celestial-beam-flow {
+  animation: celestialBeamFlow 3.4s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+
+.celestial-orb-halo {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: celestialOrbHalo 3s ease-in-out infinite;
+}
+
+.celestial-orb-ripple {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: celestialOrbRipple 3s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+
+.celestial-arc-pulse {
+  animation: celestialArcPulse var(--celestial-pulse-duration, 3.8s) ease-in-out infinite;
+}
+
+.celestial-next-beacon {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: celestialNextBeacon var(--celestial-pulse-duration, 2.8s) ease-in-out infinite;
+}
+
+.celestial-glow-primary {
+  animation: celestialGlowPrimary 9s ease-in-out infinite;
+  will-change: opacity, transform;
+}
+
+.celestial-glow-secondary {
+  animation: celestialGlowSecondary 12s ease-in-out infinite;
+  will-change: opacity, transform;
+}
+
+.celestial-ray-shimmer {
+  transform-origin: 18% 12%;
+  animation: celestialRayShimmer 10s ease-in-out infinite;
+}
+
+@keyframes adhkarCascadeIn {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 12px, 0) scale(0.988);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+.adhkar-cascade-item {
+  animation: adhkarCascadeIn 480ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes netflixCollageDrift {
+  0%, 100% {
+    transform: rotate(-12deg) scale(1.22) translate3d(0, 0, 0);
+  }
+  50% {
+    transform: rotate(-11.8deg) scale(1.23) translate3d(0, -0.7%, 0);
+  }
+}
+
+@keyframes netflixRowLeft {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+@keyframes netflixRowRight {
+  0% {
+    transform: translate3d(-50%, 0, 0);
+  }
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes authAmbientBreath {
+  0%, 100% {
+    opacity: 0.45;
+    transform: scale(0.97);
+  }
+  50% {
+    opacity: 0.72;
+    transform: scale(1.03);
+  }
+}
+
+.netflix-collage-grid {
+  transform: rotate(-12deg) scale(1.22);
+  animation: netflixCollageDrift 48s ease-in-out infinite;
+  will-change: transform;
+}
+
+.netflix-row-track-left-slow {
+  width: max-content;
+  animation: netflixRowLeft 150s linear infinite;
+  will-change: transform;
+}
+
+.netflix-row-track-right-slow {
+  width: max-content;
+  animation: netflixRowRight 175s linear infinite;
+  will-change: transform;
+}
+
+.netflix-row-track-left-med {
+  width: max-content;
+  animation: netflixRowLeft 135s linear infinite;
+  will-change: transform;
+}
+
+.netflix-row-track-right-med {
+  width: max-content;
+  animation: netflixRowRight 160s linear infinite;
+  will-change: transform;
+}
+
+.auth-ambient-glow {
+  animation: authAmbientBreath 16s ease-in-out infinite;
+  will-change: opacity, transform;
+}
+
+.apple-auth-glass {
+  background: linear-gradient(
+    152deg,
+    rgba(255, 255, 255, 0.17) 0%,
+    rgba(255, 255, 255, 0.07) 38%,
+    rgba(16, 18, 24, 0.44) 100%
+  );
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.44),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.08),
+    inset 0 0 28px rgba(255, 255, 255, 0.04),
+    0 32px 90px rgba(0, 0, 0, 0.68);
+  -webkit-backdrop-filter: blur(36px) saturate(190%);
+  backdrop-filter: blur(36px) saturate(190%);
+}
+
+body.is-auth-fullscreen #header,
+body.is-auth-fullscreen .ic-site-footer {
+  display: none !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mbc-track-up,
+  .mbc-track-down,
+  .mbc-track-down-slow,
+  .weather-cloud-drift-slow,
+  .weather-cloud-drift-alt,
+  .weather-star-twinkle,
+  .celestial-dots-drift,
+  .celestial-beam-flow,
+  .celestial-orb-halo,
+  .celestial-orb-ripple,
+  .celestial-arc-pulse,
+  .celestial-next-beacon,
+  .celestial-glow-primary,
+  .celestial-glow-secondary,
+  .celestial-ray-shimmer,
+  .adhkar-cascade-item,
+  .netflix-collage-grid,
+  .netflix-row-track-left-slow,
+  .netflix-row-track-right-slow,
+  .netflix-row-track-left-med,
+  .netflix-row-track-right-med,
+  .auth-ambient-glow {
+    animation: none !important;
+  }
+}
