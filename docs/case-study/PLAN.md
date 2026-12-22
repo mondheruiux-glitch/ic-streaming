@@ -1,5 +1,7 @@
 # Case study plan: Islam Channel Streaming
 
+> Superseded in part: the old site runs on placeholder content, so the case study compares the interface only.
+
 Plan for `docs/case-study/CASE-STUDY.md`, following the supplied template. Nothing here is final copy.
 
 - **Old:** https://streaming.islamchannel.tv/
