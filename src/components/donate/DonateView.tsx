@@ -152,7 +152,7 @@ function loadDraft(): DonateDraft {
         amountInput,
         isCustomAmount: Boolean(parsed.isCustomAmount),
         focusId: validFocus,
-        giftAid: typeof parsed.giftAid === "boolean" ? parsed.giftAid : currency === "GBP",
+        giftAid: typeof parsed.giftAid === "boolean" ? parsed.giftAid : false,
         dedicationNote: typeof parsed.dedicationNote === "string" ? parsed.dedicationNote.slice(0, 180) : "",
       };
     }
@@ -167,7 +167,7 @@ function loadDraft(): DonateDraft {
     amountInput: "10",
     isCustomAmount: false,
     focusId: "most-needed",
-    giftAid: true,
+    giftAid: false,
     dedicationNote: "",
   };
 }

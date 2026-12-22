@@ -187,7 +187,7 @@ Counted on the old site and the new prototype on 22 December 2026. No users have
 
 **Restore.** The Urdu channel switch and Podcasts from the old site are missing. Urdu viewers would lose their broadcast, so it comes first.
 
-**Fix before launch.** Add terms agreement to sign-up, make Gift Aid an unticked choice with a proper declaration, and replace placeholder viewer counts and comments.
+**Fix before launch.** Add terms agreement to sign-up, add a proper Gift Aid declaration, and replace placeholder viewer counts and comments.
 
 **Measure.** After launch, track time to first play, use of the Explore menu, reminders set and completed gifts.
 
