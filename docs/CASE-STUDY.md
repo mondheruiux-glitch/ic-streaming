@@ -4,9 +4,7 @@ A redesign of a Muslim broadcaster’s streaming site, so what a viewer came for
 
 [View the live prototype →](https://ic-streaming.wasmer.app/)
 
-![The new Explore page on a phone](../public/case-study/assets/m-explore.webp)
-
-![The new Prayer page on a phone](../public/case-study/assets/m-prayer.webp)
+![The new Explore page on desktop](../public/case-study/assets/hero.webp)
 
 | Project         | Details                                                               |
 |-----------------|-----------------------------------------------------------------------|
